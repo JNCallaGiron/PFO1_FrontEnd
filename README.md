@@ -6,7 +6,7 @@ Presenta mi perfil como Desarrollador Backend Jr., mis habilidades tecnicas, una
 
 - **Autor:** Jairo Calla
 - **GitHub:** https://github.com/JNCallaGiron
-- **URL publicada (Vercel):** https://TU-PROYECTO.vercel.app
+- **URL publicada (Vercel):** https://pfo-1-front-end-cc49.vercel.app/
 
 > Reemplazar la URL de Vercel por la URL real luego del deploy.
 
