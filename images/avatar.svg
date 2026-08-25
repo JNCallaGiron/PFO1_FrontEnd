@@ -1,0 +1,18 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="avatarTitle">
+  <title id="avatarTitle">Ilustración de avatar en tonos verdes con motivo de código, representando a Jairo</title>
+
+  <circle cx="120" cy="120" r="112" fill="#2F5D3A"/>
+  <circle cx="120" cy="120" r="96" fill="#7FA687"/>
+
+  <!-- cabeza -->
+  <circle cx="120" cy="100" r="42" fill="#F4F8F1"/>
+  <!-- cuerpo -->
+  <path d="M50 210 c8 -46 46 -70 70 -70 s62 24 70 70 z" fill="#F4F8F1"/>
+
+  <!-- detalle "codigo" en el pecho -->
+  <text x="120" y="176" text-anchor="middle" font-family="monospace" font-size="18" fill="#2F5D3A" font-weight="700">JC</text>
+
+  <!-- corchetes decorativos -->
+  <text x="34" y="132" font-family="monospace" font-size="34" fill="#C9E4C5" font-weight="700">{</text>
+  <text x="188" y="132" font-family="monospace" font-size="34" fill="#C9E4C5" font-weight="700">}</text>
+</svg>

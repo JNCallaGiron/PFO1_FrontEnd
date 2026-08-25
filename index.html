@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landing page de portafolio de Jairo Calla, Desarrollador Backend Junior especializado en Java y Spring Boot.">
+  <meta name="author" content="Jairo Calla">
+  <title>Jairo Calla  Backend Developer</title>
+
+  <!-- Google Fonts: Fraunces-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER + NAV: -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo">
+        <span class="logo-bracket">{</span>JC<span class="logo-bracket">}</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mi</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#cafe-y-codigo">Cafe&amp; Código</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-ghost github-link"
+         href="https://github.com/JNCallaGiron"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Visitar el perfil de GitHub de Jairo (se abre en una pestaña nueva)">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+          0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+          1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+          0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82
+          2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+          0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+        <span class="btn-label">GitHub</span>
+      </a>
+
+      <!-- checkbox oculto: truco solo-CSS para el menú hamburguesa en mobile (sin JS) -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+      <label for="menu-toggle" class="menu-toggle-label" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO / INICIO: presenta nombre, rol y una consola-mock
+         (elemento distintivo) que resume el perfil en formato
+         "terminal", coherente con la identidad backend/Java. -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Desarrollador Backend Jr.</p>
+          <h1>Jairo Calla</h1>
+          <p class="hero-lead">
+            Construyo APIs RESTful y microservicios con Java y Spring Boot.
+            Estudiante de la Tecnicatura en Programación, enfocado en
+            arquitectura sólida, seguridad y buenas prácticas.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Contactarme</a>
+            <a href="#habilidades" class="btn btn-outline">Ver habilidades</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="false">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <span class="terminal-title">perfil.sh</span>
+            </div>
+            <pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
+<span class="t-out">&gt; Jairo Calla</span>
+<span class="t-prompt">$</span> stack --list
+<span class="t-out">&gt; Java · Spring Boot · JPA · SQL</span>
+<span class="t-prompt">$</span> estado
+<span class="t-out t-ok">&gt; Compilando futuro... OK</span><span class="cursor" aria-hidden="true">&nbsp;</span></code></pre>
+          </div>
+          <img class="coffee-float" src="images/coffee-cup.svg"
+               alt="Ilustración vectorial de una taza de café humeante, guiño al logo de Java">
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOBRE MÍ: presentación personal/profesional a partir del CV.
+         Grid de dos columnas (imagen + texto) que colapsa a una
+         sola columna en mobile. -->
+    <section id="sobre-mi" class="about" aria-labelledby="sobre-mi-heading">
+      <div class="container about-grid">
+        <img class="about-avatar" src="images/perfil.png"
+             alt="Ilustración de avatar en tonos verdes con motivo de código, representando a Jairo">
+        <div class="about-text">
+          <h2 id="sobre-mi-heading">Sobre mí</h2>
+          <p>
+            Desarrollador Backend Junior con formación sólida en Java y Spring Boot,
+            especializado en el desarrollo de APIs RESTful, microservicios escalables
+            y aplicaciones web seguras.
+          </p>
+          <p>
+            Cuento con experiencia práctica en proyectos personales completos utilizando
+            arquitectura multicapa, autenticación por roles y consumo de APIs externas.
+            Busco integrarme a un equipo de desarrollo donde pueda seguir aprendiendo y
+            aportar soluciones técnicas eficientes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HABILIDADES: grid de tarjetas (CSS Grid a nivel sección)
+         y dentro de cada tarjeta, flexbox para alinear el título
+         y las "pills" de tecnologías. -->
+    <section id="habilidades" class="skills" aria-labelledby="habilidades-heading">
+      <div class="container">
+        <h2 id="habilidades-heading">Habilidades</h2>
+        <p class="section-lead">Tecnologías  que uso.</p>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Lenguaje &amp; Framework</h3>
+            <ul class="pill-list">
+              <li class="pill">Java</li>
+              <li class="pill">Spring Boot</li>
+              <li class="pill">Spring Security</li>
+              <li class="pill">JPA / Hibernate</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Bases de datos</h3>
+            <ul class="pill-list">
+              <li class="pill">MySQL</li>
+              <li class="pill">PostgreSQL</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Arquitectura &amp; Patrones</h3>
+            <ul class="pill-list">
+              <li class="pill">Arquitectura multicapa</li>
+              <li class="pill">Eureka</li>
+              <li class="pill">Feign Client</li>
+              <li class="pill">Resilience4j</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Herramientas &amp; Prácticas</h3>
+            <ul class="pill-list">
+              <li class="pill">APIs REST</li>
+              <li class="pill">Git</li>
+              <li class="pill">Postman</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN PERSONAL (a elección): "Café & Código", un ritual
+         personal que conecta el motivo visual (taza de café) con
+         la identidad de Java. -->
+    <section id="cafe-y-codigo" class="personal" aria-labelledby="personal-heading">
+      <div class="container personal-grid">
+        <img class="personal-img" src="images/coffee-cup.svg"
+             alt="Ilustración vectorial de una taza de café humeante sobre un plato, en tonos verdes y marrones">
+        <div class="personal-text">
+          <h2 id="personal-heading">Café &amp; Código</h2>
+          <p>
+            Cada sesión de código empieza con un café. Es mi forma de ordenar ideas
+            antes de abrir el IDE: un ritual simple que ayuda a sostener el foco en
+            proyectos largos, como los sistemas multicapa que más disfruto construir.
+          </p>
+          <p>
+            Fuera del teclado, me gusta documentar lo que aprendo y volver sobre
+            proyectos viejos para refactorizarlos con lo nuevo que voy incorporando.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACTO: formulario accesible (label + input asociados
+         por id/for) y panel con el enlace a GitHub. -->
+    <section id="contacto" class="contact" aria-labelledby="contacto-heading">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2 id="contacto-heading">Hablemos</h2>
+          <p>
+            ¿Tenés una propuesta, una consulta o simplemente querés conectar?
+            Escribime por el formulario o encontrame en GitHub.
+          </p>
+          <a class="btn btn-primary" href="https://github.com/JNCallaGiron"
+             target="_blank" rel="noopener noreferrer">
+            Ver perfil en GitHub
+          </a>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+
+          <div class="form-field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contame en qué puedo ayudarte" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!--FOOTER:-->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Jairo Calla. Hecho con HTML y CSS.</p>
+      <a href="https://github.com/JNCallaGiron" target="_blank" rel="noopener noreferrer">
+        github.com/JNCallaGiron
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+/* ==========================================================================
+   TOKENS — paleta, tipografía y escalas centralizadas en variables CSS.
+   Cambiar un valor acá se propaga a todo el sitio (evita "colores sueltos").
+   ========================================================================== */
+:root {
+  /* Paleta verde pastel + acento café (referencia a Java) */
+  --bg:            #F4F8F1;
+  --bg-alt:        #E6F0E1;
+  --surface:       #FFFFFF;
+  --pastel:        #C9E4C5;
+  --sage:          #7FA687;
+  --forest:        #2F5D3A;
+  --forest-dark:   #1F3D27;
+  --coffee:        #8B5E3C;
+  --ink:           #1E2A20;
+  --ink-soft:      #4C5C4F;
+
+  /* Tipografía */
+  --font-display: "Fraunces", serif;
+  --font-body:    "Manrope", sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+
+  /* Escala fluida (clamp = mínimo, preferido, máximo) */
+  --fs-h1: clamp(2.2rem, 5vw + 1rem, 4rem);
+  --fs-h2: clamp(1.6rem, 2.5vw + 1rem, 2.4rem);
+  --fs-body: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
+
+  --radius: 14px;
+  --shadow-soft: 0 10px 30px rgba(31, 61, 39, 0.12);
+  --transition-base: 220ms ease;
+}
+
+/* ==========================================================================
+   RESET básico
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--forest-dark); margin: 0 0 0.5em; line-height: 1.15; }
+
+.container {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   BOTONES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-base), background-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+}
+.btn-primary { background: var(--forest); color: var(--bg); }
+.btn-primary:hover { background: var(--forest-dark); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn-outline { border-color: var(--forest); color: var(--forest); }
+.btn-outline:hover { background: var(--forest); color: var(--bg); transform: translateY(-2px); }
+.btn-ghost { border-color: var(--sage); color: var(--forest-dark); }
+.btn-ghost:hover { background: var(--pastel); transform: translateY(-2px); }
+.icon { width: 1rem; height: 1rem; }
+
+/* ==========================================================================
+   HEADER + NAV
+   Flexbox: alineación horizontal de logo / nav / botón (1 sola dimensión).
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(244, 248, 241, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pastel);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  position: relative;
+}
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--forest-dark);
+}
+.logo-bracket { color: var(--coffee); }
+
+.main-nav ul {
+  display: flex;
+  gap: 1.6rem;
+}
+.main-nav a {
+  font-weight: 600;
+  color: var(--ink-soft);
+  position: relative;
+  padding-bottom: 4px;
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--forest);
+  transition: width var(--transition-base);
+}
+.main-nav a:hover { color: var(--forest-dark); }
+.main-nav a:hover::after { width: 100%; }
+
+.menu-toggle-input,
+.menu-toggle-label { display: none; }
+
+/* ==========================================================================
+   HERO
+   CSS Grid: layout de dos columnas (texto / visual) a nivel de sección,
+   combinado con flexbox dentro de la terminal-card para las filas de código.
+   ========================================================================== */
+.hero { padding: clamp(3rem, 6vw, 6rem) 0 4rem; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  color: var(--coffee);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+}
+h1 { font-size: var(--fs-h1); }
+.hero-lead { color: var(--ink-soft); max-width: 46ch; margin-bottom: 1.6rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+/* Animación de entrada del hero: aparece y sube levemente */
+.hero-text > * {
+  opacity: 0;
+  animation: fadeInUp 700ms ease forwards;
+}
+.hero-text .eyebrow { animation-delay: 80ms; }
+.hero-text h1 { animation-delay: 180ms; }
+.hero-text .hero-lead { animation-delay: 300ms; }
+.hero-text .hero-actions { animation-delay: 420ms; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Terminal mock — elemento distintivo de la landing */
+.hero-visual { position: relative; }
+.terminal-card {
+  background: var(--forest-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255,255,255,0.06);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-red { background: #e5786d; }
+.dot-yellow { background: #e5c07b; }
+.dot-green { background: #98c379; }
+.terminal-title {
+  margin-left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+}
+.terminal-body {
+  margin: 0;
+  padding: 1.2rem 1.3rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--pastel);
+  white-space: pre-wrap;
+}
+.t-prompt { color: var(--coffee); }
+.t-out { color: var(--bg); }
+.t-ok { color: #98c379; }
+
+/* Cursor parpadeante — animación funcional */
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--bg);
+  margin-left: 4px;
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Taza de café flotando junto a la terminal */
+.coffee-float {
+  width: 92px;
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ==========================================================================
+   SOBRE MÍ
+   ========================================================================== */
+.about { padding: 4rem 0; background: var(--bg-alt); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 780px) {
+  .about-grid { grid-template-columns: 220px 1fr; }
+}
+.about-avatar {
+  width: 200px;
+  margin-inline: auto;
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+}
+.about-text p { color: var(--ink-soft); max-width: 62ch; }
+
+/* ==========================================================================
+   HABILIDADES
+   Grid: distribución de tarjetas auto-ajustable (auto-fit) — responsive
+   fluido sin media queries adicionales gracias a minmax().
+   Flexbox: dentro de cada tarjeta, para las "pills" que envuelven línea.
+   ========================================================================== */
+.skills { padding: 4rem 0; }
+.section-lead { color: var(--ink-soft); margin-bottom: 2rem; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.4rem;
+}
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--pastel);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--sage);
+}
+.skill-card h3 { font-size: 1.05rem; margin-bottom: 0.8rem; }
+.pill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--pastel);
+  color: var(--forest-dark);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   CAFÉ & CÓDIGO (sección personal)
+   ========================================================================== */
+.personal { padding: 4rem 0; background: var(--forest); color: var(--bg); }
+.personal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 780px) {
+  .personal-grid { grid-template-columns: 220px 1fr; }
+}
+.personal-img {
+  width: 180px;
+  margin-inline: auto;
+  filter: drop-shadow(var(--shadow-soft));
+}
+.personal-text h2 { color: var(--bg); }
+.personal-text p { color: var(--pastel); max-width: 60ch; }
+
+/* ==========================================================================
+   CONTACTO
+   ========================================================================== */
+.contact { padding: 4rem 0 5rem; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 860px) {
+  .contact-grid { grid-template-columns: 0.9fr 1.1fr; }
+}
+.contact-info p { color: var(--ink-soft); max-width: 50ch; margin-bottom: 1.4rem; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--pastel);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+}
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field label { font-weight: 700; font-size: 0.9rem; color: var(--forest-dark); }
+.form-field input,
+.form-field textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--pastel);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(47, 93, 58, 0.15);
+}
+.contact-form button { align-self: flex-start; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer { background: var(--forest-dark); color: var(--pastel); padding: 1.6rem 0; }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.footer-inner a { text-decoration: underline; transition: color var(--transition-base); }
+.footer-inner a:hover { color: var(--bg); }
+
+/* ==========================================================================
+   RESPONSIVE — navegación mobile (solo CSS, sin JS)
+   ========================================================================== */
+@media (max-width: 780px) {
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--pastel);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-base);
+  }
+  .main-nav ul { flex-direction: column; padding: 0.5rem 6%; }
+  .main-nav li { padding: 0.6rem 0; border-bottom: 1px solid var(--bg-alt); }
+  .menu-toggle-input:checked ~ .main-nav { max-height: 320px; }
+
+  .menu-toggle-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .menu-toggle-label span {
+    width: 22px; height: 2px; background: var(--forest-dark); border-radius: 2px;
+  }
+  .github-link .btn-label { display: none; }
+  .coffee-float { width: 64px; }
+}
+
+/* ==========================================================================
+   Accesibilidad de movimiento: respeta la preferencia del sistema
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
